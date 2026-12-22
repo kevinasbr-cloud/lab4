@@ -1,0 +1,75 @@
+<resources>
+    <style name="Base.Theme.Lab4" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/calc_bg</item>
+        <item name="colorPrimary">@color/calc_btn_equals</item>
+        <item name="colorOnPrimary">@color/calc_btn_equals_text</item>
+        <item name="android:statusBarColor">@color/calc_bg</item>
+        <item name="android:navigationBarColor">@color/calc_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.Lab4" parent="Base.Theme.Lab4" />
+
+    <style name="CalcButtonBase" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="cornerRadius">6dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="CalcButtonNumber" parent="CalcButtonBase">
+        <item name="backgroundTint">@color/calc_btn_number</item>
+        <item name="rippleColor">@color/calc_btn_number_ripple</item>
+        <item name="strokeColor">@color/calc_btn_number_stroke</item>
+        <item name="android:textColor">@color/calc_text_primary</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="CalcButtonFunction" parent="CalcButtonBase">
+        <item name="backgroundTint">@color/calc_btn_function</item>
+        <item name="rippleColor">@color/calc_btn_function_ripple</item>
+        <item name="strokeColor">@color/calc_btn_function_stroke</item>
+        <item name="android:textColor">@color/calc_text_primary</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="CalcButtonOperator" parent="CalcButtonFunction">
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <style name="CalcButtonEquals" parent="CalcButtonBase">
+        <item name="backgroundTint">@color/calc_btn_equals</item>
+        <item name="rippleColor">@color/calc_btn_equals_ripple</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="android:textColor">@color/calc_btn_equals_text</item>
+        <item name="android:textSize">26sp</item>
+    </style>
+
+    <style name="CalcMemoryButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="rippleColor">@color/calc_memory_ripple</item>
+        <item name="cornerRadius">4dp</item>
+    </style>
+</resources>

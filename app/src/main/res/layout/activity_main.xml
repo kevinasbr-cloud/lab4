@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/calc_bg"
+    tools:context=".MainActivity">
+
+    <!-- Main Calculator Column -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="4dp">
+
+        <!-- Top Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="4dp">
+
+            <TextView
+                android:id="@+id/tvModeTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/mode_standard"
+                android:textColor="@color/calc_text_primary"
+                android:textSize="20sp" />
+
+            <ImageButton
+                android:id="@+id/btnHistoryToggle"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_history"
+                android:padding="10dp"
+                android:src="@drawable/ic_history" />
+        </LinearLayout>
+
+        <!-- Display Area (Expression + Main Value) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.35"
+            android:gravity="bottom|end"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/tvExpression"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="start"
+                android:gravity="end"
+                android:maxLines="1"
+                android:textColor="@color/calc_text_secondary"
+                android:textSize="16sp"
+                tools:text="12 + 34 =" />
+
+            <TextView
+                android:id="@+id/tvDisplay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="end"
+                android:maxLines="1"
+                android:text="@string/default_display"
+                android:textColor="@color/calc_text_primary"
+                android:textSize="52sp"
+                app:autoSizeMaxTextSize="56sp"
+                app:autoSizeMinTextSize="22sp"
+                app:autoSizeStepGranularity="2sp"
+                app:autoSizeTextType="uniform"
+                tools:text="46" />
+        </LinearLayout>
+
+        <!-- Memory Button Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMc"
+                style="@style/CalcMemoryButton"
+                android:enabled="false"
+                android:text="@string/btn_mc"
+                android:textColor="@color/calc_memory_text" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMr"
+                style="@style/CalcMemoryButton"
+                android:enabled="false"
+                android:text="@string/btn_mr"
+                android:textColor="@color/calc_memory_text" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMPlus"
+                style="@style/CalcMemoryButton"
+                android:text="@string/btn_m_plus"
+                android:textColor="@color/calc_memory_text" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMMinus"
+                style="@style/CalcMemoryButton"
+                android:text="@string/btn_m_minus"
+                android:textColor="@color/calc_memory_text" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMs"
+                style="@style/CalcMemoryButton"
+                android:text="@string/btn_ms"
+                android:textColor="@color/calc_memory_text" />
+        </LinearLayout>
+
+        <!-- 4x6 Keypad Grid (with History Overlay scoped over the keypad) -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="3.5">
+
+            <LinearLayout
+                android:id="@+id/keypadContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <!-- Row 1: %, CE, C, Backspace -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPercent"
+                        style="@style/CalcButtonFunction"
+                        android:text="@string/btn_percent" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCe"
+                        style="@style/CalcButtonFunction"
+                        android:text="@string/btn_ce" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnC"
+                        style="@style/CalcButtonFunction"
+                        android:text="@string/btn_c" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBackspace"
+                        style="@style/CalcButtonFunction"
+                        android:contentDescription="@string/cd_backspace"
+                        app:icon="@drawable/ic_backspace"
+                        app:iconGravity="textStart"
+                        app:iconPadding="0dp"
+                        app:iconSize="22dp"
+                        app:iconTint="@color/calc_text_primary" />
+                </LinearLayout>
+
+                <!-- Row 2: 1/x, x², √x, ÷ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReciprocal"
+                        style="@style/CalcButtonFunction"
+                        android:text="@string/btn_reciprocal" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSquare"
+                        style="@style/CalcButtonFunction"
+                        android:text="@string/btn_square" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSqrt"
+                        style="@style/CalcButtonFunction"
+                        android:text="@string/btn_sqrt" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDivide"
+                        style="@style/CalcButtonOperator"
+                        android:text="@string/btn_divide" />
+                </LinearLayout>
+
+                <!-- Row 3: 7, 8, 9, × -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn7"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_7" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn8"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_8" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn9"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_9" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMultiply"
+                        style="@style/CalcButtonOperator"
+                        android:text="@string/btn_multiply" />
+                </LinearLayout>
+
+                <!-- Row 4: 4, 5, 6, − -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn4"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_4" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn5"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_5" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn6"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_6" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSubtract"
+                        style="@style/CalcButtonOperator"
+                        android:text="@string/btn_subtract" />
+                </LinearLayout>
+
+                <!-- Row 5: 1, 2, 3, + -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn1"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn2"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_2" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn3"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_3" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAdd"
+                        style="@style/CalcButtonOperator"
+                        android:text="@string/btn_add" />
+                </LinearLayout>
+
+                <!-- Row 6: ±, 0, ., = -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNegate"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_negate" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn0"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_0" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDecimal"
+                        style="@style/CalcButtonNumber"
+                        android:text="@string/btn_decimal" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEquals"
+                        style="@style/CalcButtonEquals"
+                        android:text="@string/btn_equals" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Dim Scrim + History Panel Overlay -->
+            <FrameLayout
+                android:id="@+id/historyOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/calc_scrim"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/historyPanel"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="@color/calc_surface_panel"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="6dp"
+                    app:strokeColor="@color/calc_divider"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="8dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="@string/history_title"
+                                android:textColor="@color/calc_text_primary"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/calc_divider" />
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvHistory"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:clipToPadding="false"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="4dp" />
+
+                            <TextView
+                                android:id="@+id/tvHistoryEmpty"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="top|start"
+                                android:padding="16dp"
+                                android:text="@string/history_empty"
+                                android:textColor="@color/calc_text_secondary"
+                                android:textSize="14sp" />
+                        </FrameLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/calc_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:gravity="center_vertical|end"
+                            android:orientation="horizontal"
+                            android:paddingEnd="8dp">
+
+                            <ImageButton
+                                android:id="@+id/btnClearHistory"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="@string/cd_clear_history"
+                                android:padding="10dp"
+                                android:src="@drawable/ic_delete" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

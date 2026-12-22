@@ -1,0 +1,10 @@
+<resources>
+    <style name="Base.Theme.Lab4" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/calc_bg</item>
+        <item name="colorPrimary">@color/calc_btn_equals</item>
+        <item name="colorOnPrimary">@color/calc_btn_equals_text</item>
+        <item name="android:statusBarColor">@color/calc_bg</item>
+        <item name="android:navigationBarColor">@color/calc_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

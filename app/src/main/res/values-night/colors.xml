@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Windows 11 Standard Calculator - Dark -->
+    <color name="calc_bg">#FF202020</color>
+    <color name="calc_surface_panel">#FF2B2B2B</color>
+    <color name="calc_scrim">#80000000</color>
+
+    <color name="calc_text_primary">#FFFFFFFF</color>
+    <color name="calc_text_secondary">#FFB0B0B0</color>
+    <color name="calc_text_disabled">#FF6E6E6E</color>
+
+    <color name="calc_btn_number">#FF3B3B3B</color>
+    <color name="calc_btn_number_ripple">#28FFFFFF</color>
+    <color name="calc_btn_number_stroke">#FF303030</color>
+
+    <color name="calc_btn_function">#FF323232</color>
+    <color name="calc_btn_function_ripple">#28FFFFFF</color>
+    <color name="calc_btn_function_stroke">#FF2A2A2A</color>
+
+    <color name="calc_btn_equals">#FF4CC2FF</color>
+    <color name="calc_btn_equals_ripple">#33000000</color>
+    <color name="calc_btn_equals_text">#FF000000</color>
+
+    <color name="calc_memory_ripple">#22FFFFFF</color>
+    <color name="calc_divider">#FF3A3A3A</color>
+</resources>
